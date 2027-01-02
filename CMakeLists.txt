@@ -6,10 +6,10 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+include(GNUInstallDirs)
 find_package(PkgConfig REQUIRED)
-find_package(Lua REQUIRED)
-#find_package(Lua 5.4 REQUIRED)
 
+pkg_search_module(LUA REQUIRED IMPORTED_TARGET lua lua-5.5 lua5.5 lua-5.4 lua5.4)
 pkg_search_module(LIBEVDEV REQUIRED IMPORTED_TARGET libevdev)
 pkg_check_modules(LIBUDEV REQUIRED IMPORTED_TARGET libudev)
 
@@ -23,21 +23,22 @@ add_library(wejoy_core STATIC
 target_include_directories(wejoy_core
   PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
-  PRIVATE
-    ${LUA_INCLUDE_DIR}
 )
 
 target_link_libraries(wejoy_core
   PUBLIC
     PkgConfig::LIBEVDEV
     PkgConfig::LIBUDEV
-    ${LUA_LIBRARIES}
+    PkgConfig::LUA
 )
 
 add_executable(wejoy src/main.cpp)
 target_link_libraries(wejoy PRIVATE wejoy_core)
 
-install(TARGETS wejoy wejoy_core
-  RUNTIME DESTINATION bin
-  ARCHIVE DESTINATION lib
+install(TARGETS wejoy
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(FILES data/99-wejoy.rules
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/udev/rules.d
 )

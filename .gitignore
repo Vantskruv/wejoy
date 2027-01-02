@@ -6,4 +6,5 @@ build_old/
 session.nvim
 *.swp
 .cache/
+test
 

@@ -1,0 +1,32 @@
+# Maintainer: Johannes Bergmark <johannes.bergmark@gmail.com>
+pkgname=wejoy
+pkgver=0.4
+pkgrel=1
+pkgdesc="Tool to read physical input devices and map them to virtual devices via Lua."
+arch=('x86_64')
+url="https://github.com/Vantskruv/wejoy"
+license=('GPL-3.0-or-later')
+depends=('libevdev' 'systemd-libs' 'lua')
+makedepends=('cmake' 'pkgconf')
+install=wejoy.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -B build -S "$pkgname-$pkgver" \
+        -DCMAKE_BUILD_TYPE='None' \
+        -DCMAKE_INSTALL_PREFIX='/usr' \
+        -Wno-dev
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+
+    cd "$pkgname-$pkgver"
+    install -Dm644 readme.md "$pkgdir/usr/share/doc/$pkgname/readme.md"
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/examples/" examples/*
+}
+
+
+
