@@ -1,0 +1,7 @@
+post_install() {
+    echo ":: To run wejoy without root, add your user to the 'input' group:"
+    echo "     sudo usermod -aG input \$USER"
+    echo ":: Then log out and log back in (or run 'sudo modprobe uinput' before first reboot)."
+    echo ":: Example Lua scripts are installed in /usr/share/doc/wejoy/examples/"
+}
+

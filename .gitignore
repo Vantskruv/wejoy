@@ -1,0 +1,10 @@
+temp/
+resources/
+wejoy
+build/
+build_old/
+session.nvim
+*.swp
+.cache/
+test
+
